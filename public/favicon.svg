@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ink {
+      stroke: #101113;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ink {
+        stroke: #ffffff;
+      }
+    }
+  </style>
+  <g
+    class="ink"
+    transform="translate(1.76 2.7) scale(0.72)"
+    fill="none"
+    stroke="#101113"
+    stroke-width="6"
+    stroke-linecap="round"
+  >
+    <path d="M18.375 65.625V35.4375C18.375 24.57 27.195 15.75 38.0625 15.75H45.9375C56.805 15.75 65.625 24.57 65.625 35.4375V65.625" />
+    <path d="M10.5 65.625H73.5" />
+    <path d="M28.875 52.5H55.125" />
+    <path d="M41 51V44C41 43.4477 41.4477 43 42 43C42.5523 43 43 43.4477 43 44V51" />
+  </g>
+</svg>

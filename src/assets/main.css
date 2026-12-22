@@ -1,0 +1,326 @@
+@font-face {
+  font-family: 'MiSans';
+  src: url('./fonts/misans-var.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 150 700;
+  font-display: swap;
+}
+
+/*
+ * Design tokens
+ * - One accent, everything else is neutral black / white / gray.
+ * - Four type sizes only: 12 / 14 / 20 / 64.
+ * - Spacing is always a multiple of 8.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #101113;
+  --surface-1: #181a1d;
+  --surface-2: #1e2024;
+  --surface-3: #26292e;
+
+  --line-1: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.13);
+  --line-3: rgba(255, 255, 255, 0.2);
+
+  --text-1: #fbfcfc;
+  --text-2: #c6cad1;
+  --text-3: #989ea8;
+  --text-4: #6f747d;
+
+  --accent: #5e6ad2;
+  --accent-hover: #6e79dd;
+  --on-accent: #ffffff;
+  --complete: #f5b942;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-lg: 20px;
+  --text-display: 64px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --font-sans: 'MiSans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  --fw-medium: 500;
+  --fw-semibold: 600;
+}
+
+/* MiSans 数值字重偏重，手机端整体调轻一档，避免小屏高像素密度下显得发粗。 */
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  :root {
+    --fw-medium: 380;
+    --fw-semibold: 450;
+  }
+}
+
+/* Arco Design theme mapped onto the same neutral scale + single accent. */
+body[arco-theme='dark'] {
+  --primary-1: 28, 31, 58;
+  --primary-2: 42, 47, 88;
+  --primary-3: 56, 63, 120;
+  --primary-4: 72, 81, 154;
+  --primary-5: 85, 96, 182;
+  --primary-6: 94, 106, 210;
+  --primary-7: 110, 121, 221;
+
+  --color-bg-1: #181a1d;
+  --color-bg-2: #1e2024;
+  --color-bg-3: #1e2024;
+  --color-bg-4: #26292e;
+  --color-bg-5: #2e3238;
+  --color-bg-popup: #23262b;
+  --color-bg-white: #1e2024;
+
+  --color-fill-1: rgba(255, 255, 255, 0.04);
+  --color-fill-2: rgba(255, 255, 255, 0.08);
+  --color-fill-3: rgba(255, 255, 255, 0.12);
+  --color-fill-4: rgba(255, 255, 255, 0.16);
+
+  --color-border-1: rgba(255, 255, 255, 0.08);
+  --color-border-2: rgba(255, 255, 255, 0.13);
+  --color-border-3: rgba(255, 255, 255, 0.2);
+  --color-border-4: rgba(255, 255, 255, 0.28);
+
+  --color-text-1: #fbfcfc;
+  --color-text-2: #c6cad1;
+  --color-text-3: #989ea8;
+  --color-text-4: #6f747d;
+
+  --color-mask-bg: rgba(0, 0, 0, 0.6);
+  --color-secondary: rgba(255, 255, 255, 0.08);
+  --color-secondary-hover: rgba(255, 255, 255, 0.14);
+  --color-secondary-active: rgba(255, 255, 255, 0.2);
+
+  --border-radius-small: 6px;
+  --border-radius-medium: 8px;
+  --border-radius-large: 12px;
+}
+
+/* Shared Arco Modal skin: the only place that gets a drop shadow. */
+.carrel-modal.arco-modal {
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-2);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.48);
+}
+
+.carrel-modal.arco-modal:focus {
+  outline: none;
+}
+
+.carrel-modal .arco-modal-header {
+  height: 56px;
+  padding: 0 16px 0 24px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.carrel-modal .arco-modal-header .arco-modal-title {
+  justify-content: flex-start;
+  color: var(--text-1);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+}
+
+.carrel-modal .arco-modal-close-btn {
+  color: var(--text-3);
+}
+
+.carrel-modal .arco-modal-close-btn:hover {
+  color: var(--text-1);
+}
+
+.carrel-modal .arco-modal-body {
+  max-height: calc(100vh - 168px);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* 弹窗滚动条：细暗色、圆角滑块，融入暗色表面；Firefox 走 scrollbar-* 兜底。 */
+.carrel-modal .arco-modal-body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.carrel-modal .arco-modal-body::-webkit-scrollbar-track,
+.carrel-modal .arco-modal-body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.carrel-modal .arco-modal-body::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  background-clip: padding-box;
+}
+
+.carrel-modal .arco-modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+  background-clip: padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .carrel-modal .arco-modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  }
+}
+
+.carrel-modal .arco-modal-footer {
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--line-1);
+}
+
+/* 模拟横屏（设备不支持方向锁定时）：弹窗随专注页一起旋转并按横屏空间排版。 */
+html.carrel-sim-landscape .arco-modal-wrapper {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  height: 100dvw;
+  overflow: hidden;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center;
+}
+
+html.carrel-sim-landscape .carrel-ambience.arco-modal {
+  width: min(920px, calc(100vh - 24px)) !important;
+  width: min(920px, calc(100dvh - 24px)) !important;
+}
+
+html.carrel-sim-landscape .carrel-ambience .arco-modal-body {
+  max-height: calc(100vw - 168px);
+  max-height: calc(100dvw - 168px);
+}
+
+html.carrel-sim-landscape .carrel-ambience .arco-row {
+  flex-wrap: nowrap;
+}
+
+html.carrel-sim-landscape .carrel-ambience .arco-col-md-10 {
+  flex: 0 0 41.6667%;
+  max-width: 41.6667%;
+}
+
+html.carrel-sim-landscape .carrel-ambience .arco-col-md-14 {
+  flex: 0 0 58.3333%;
+  max-width: 58.3333%;
+}
+
+html.carrel-sim-landscape .carrel-ambience .ambience-done.arco-btn {
+  width: auto;
+  min-width: 80px;
+}
+
+.carrel-section-label.arco-typography {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  line-height: 16px;
+}
+
+.arco-btn {
+  font-family: var(--font-sans);
+}
+
+.arco-btn-primary:not(.arco-btn-disabled),
+.arco-btn-primary:not(.arco-btn-disabled):hover,
+.arco-btn-primary:not(.arco-btn-disabled):active,
+.arco-btn-primary:not(.arco-btn-disabled):focus-visible {
+  color: var(--on-accent);
+}
+
+.arco-radio-group-button {
+  background-color: var(--surface-3);
+}
+
+.arco-radio-group-button .arco-radio-button {
+  color: var(--text-2);
+}
+
+.arco-radio-group-button .arco-radio-button.arco-radio-checked,
+body[arco-theme='dark'] .arco-radio-group-button .arco-radio-button.arco-radio-checked,
+body[arco-theme='dark'] .arco-radio-group-button .arco-radio-button.arco-radio-checked:hover {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--fw-medium);
+}
+
+.arco-tabs-tab-active,
+.arco-tabs-tab-active:hover {
+  font-weight: var(--fw-medium);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  min-height: 100%;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+::selection {
+  background: rgba(94, 106, 210, 0.4);
+  color: #fff;
+}
