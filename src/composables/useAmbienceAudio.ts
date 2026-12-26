@@ -3,6 +3,8 @@ import campfireAudio from '@/assets/audio/篝火.mp3'
 import fireplaceAudio from '@/assets/audio/壁炉.mp3'
 import cafeAudio from '@/assets/audio/咖啡馆.mp3'
 import airconAudio from '@/assets/audio/空调.mp3'
+import typingAudio from '@/assets/audio/打字.mp3'
+import writingAudio from '@/assets/audio/写字.mp3'
 import { ambienceState, type SoundId } from '@/composables/useAmbienceMix'
 
 /**
@@ -14,6 +16,8 @@ const SOUND_SOURCES: Partial<Record<SoundId, string>> = {
   fireplace: fireplaceAudio,
   cafe: cafeAudio,
   aircon: airconAudio,
+  typing: typingAudio,
+  writing: writingAudio,
 }
 
 /** 声道是否已经接入真实音频素材；未接入的声道在设置面板中显示为开发中。 */

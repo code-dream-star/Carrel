@@ -10,12 +10,16 @@ import mountainCamp from '@/assets/images/scenes/mountain-camp.webp'
 import cafeWindow from '@/assets/images/scenes/cafe-window.webp'
 import nightLibrary from '@/assets/images/scenes/night-library.webp'
 import nightLibraryVideo from '@/assets/video/深夜书房.mp4'
+import mountainCampVideo from '@/assets/video/山野营地.mp4'
 import lakeDawn from '@/assets/images/scenes/lake-dawn.webp'
+import sunnyLibrary from '@/assets/images/scenes/sunny-library.webp'
+import sunnyLibraryVideo from '@/assets/video/阳光图书馆.mp4'
 
 /**
  * 专注空间的可选场景。
- * 想加新场景时，把图片放到 src/assets/images/scenes/、视频放到 src/assets/video/，
- * 然后在这里补一条带 video 的配置即可，场景选择器、专注页背景与本地记忆会自动生效；
+ * 新增场景或为场景接入视频时，把图片放到 src/assets/images/scenes/、视频放到 src/assets/video/，
+ * 在这里补一条带 video 的配置，并同时补齐 meta 与一组搜索关键词（画面元素、氛围、用途联想词）；
+ * 场景选择器、专注页背景与本地记忆会自动生效；
  * 未填 video 的场景仍会列出，但在选择器中标记「开发中」且不可选。
  */
 export type SceneId =
@@ -28,6 +32,7 @@ export type SceneId =
   | 'cafe-window'
   | 'night-library'
   | 'lake-dawn'
+  | 'sunny-library'
 
 export interface FocusScene {
   id: SceneId
@@ -90,8 +95,9 @@ export const FOCUS_SCENES: FocusScene[] = [
     id: 'mountain-camp',
     name: '山野营地',
     meta: '星空 · 篝火 · 山野',
-    keywords: ['山野', '营地', '星空', '篝火', '露营', '帐篷', '夜晚', '户外', '银河'],
+    keywords: ['山野', '营地', '山野营地', '星空', '篝火', '露营', '帐篷', '夜晚', '户外', '银河', '野外', '山间'],
     image: mountainCamp,
+    video: mountainCampVideo,
     position: 'center 58%',
   },
   {
@@ -117,6 +123,15 @@ export const FOCUS_SCENES: FocusScene[] = [
     meta: '晨雾 · 木栈 · 群山',
     keywords: ['湖畔', '晨雾', '木栈', '群山', '湖景', '清晨', '栈道', '湖面', '日出', '自然'],
     image: lakeDawn,
+    position: 'center 50%',
+  },
+  {
+    id: 'sunny-library',
+    name: '阳光图书馆',
+    meta: '阳光 · 书架 · 阅读',
+    keywords: ['图书馆', '阳光', '书架', '看书', '阅读', '自习', '学习', '窗边', '咖啡', '安静', '白天', '书桌', '长桌'],
+    image: sunnyLibrary,
+    video: sunnyLibraryVideo,
     position: 'center 50%',
   },
 ]

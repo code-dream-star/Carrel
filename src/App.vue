@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
-import { Button } from '@arco-design/web-vue'
+import { computed, h, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { Button, Notification } from '@arco-design/web-vue'
 import { IconFullscreen, IconPlayArrow, IconRefresh } from '@arco-design/web-vue/es/icon'
 import BrandLogo from '@/components/BrandLogo.vue'
 import DurationDialog from '@/components/DurationDialog.vue'
@@ -17,8 +17,74 @@ const { totalSeconds, remainingSeconds, status, formattedTime, isRunning, toggle
 // 版本号统一展示完整格式，例如 v0.1.0。
 const appVersion = __APP_VERSION__
 
+/* 右下角更新日志：每次打开首页都会弹出，关闭后可通过页脚版本号再次查看。 */
+const RELEASE_NOTICE_ID = 'carrel-release-notice'
+const RELEASE_DATE = '2026-12-26'
+const RELEASE_GROUPS = [
+  {
+    label: '新增',
+    items: [
+      '新场景「阳光图书馆」，支持循环视频背景',
+      '「山野营地」场景接入循环视频',
+      '「打字」「写字」环境音接入真实音频',
+    ],
+  },
+  {
+    label: '修复',
+    items: ['手机端专注页顶栏按钮图标偏左', '环境设置中当前场景在预览与列表重复出现'],
+  },
+  {
+    label: '优化',
+    items: [
+      '更新日志弹窗改为分组排版，打开首页即展示',
+      '环境设置弹窗滚动条改为暗色细条样式',
+      '首页待机提示改为「点击修改时长」',
+    ],
+  },
+]
+
+function renderReleaseTitle() {
+  return h('div', { class: 'release-head' }, [
+    h('div', { class: 'release-meta' }, [
+      h('span', { class: 'release-version' }, appVersion),
+      h('span', { class: 'release-date' }, RELEASE_DATE),
+    ]),
+    h('p', { class: 'release-title' }, '更新日志'),
+  ])
+}
+
+function renderReleaseContent() {
+  return h(
+    'div',
+    { class: 'release-notes' },
+    RELEASE_GROUPS.map((group) =>
+      h('section', { key: group.label, class: 'release-group' }, [
+        h('p', { class: 'release-group-label' }, group.label),
+        h(
+          'ul',
+          { class: 'release-items' },
+          group.items.map((item) => h('li', { key: item, class: 'release-item' }, item)),
+        ),
+      ]),
+    ),
+  )
+}
+
+function showReleaseNotice(): void {
+  Notification.info({
+    id: RELEASE_NOTICE_ID,
+    position: 'bottomRight',
+    showIcon: false,
+    closable: true,
+    duration: 0,
+    class: 'carrel-release-notice',
+    title: renderReleaseTitle,
+    content: renderReleaseContent,
+  })
+}
+
 const STATUS_TEXT: Record<FocusStatus, string> = {
-  idle: '准备开始',
+  idle: '点击修改时长',
   running: '专注中',
   paused: '已暂停',
   finished: '已完成',
@@ -100,6 +166,11 @@ function applyDuration(minutes: number): void {
 
 /* Focus room view. */
 const isRoomOpen = ref(false)
+
+// 进入专注页时收起更新日志，避免浮层盖住沉浸画面。
+watch(isRoomOpen, (open) => {
+  if (open) Notification.remove(RELEASE_NOTICE_ID)
+})
 const primaryBtnRef = ref<InstanceType<typeof Button> | null>(null)
 let exitFocusTimer: number | null = null
 
@@ -128,6 +199,10 @@ function exitRoom(): void {
     focusPrimaryButton()
   }, 480)
 }
+
+onMounted(() => {
+  showReleaseNotice()
+})
 
 onBeforeUnmount(() => {
   if (exitFocusTimer !== null) window.clearTimeout(exitFocusTimer)
@@ -192,7 +267,15 @@ onBeforeUnmount(() => {
       </main>
 
       <footer class="site-footer">
-        <span class="site-version">{{ appVersion }}</span>
+        <Button
+          type="text"
+          size="mini"
+          class="site-version"
+          :aria-label="appVersion + ' 更新日志'"
+          @click="showReleaseNotice"
+        >
+          {{ appVersion }}
+        </Button>
       </footer>
 
       <DurationDialog
@@ -393,6 +476,34 @@ onBeforeUnmount(() => {
   line-height: 16px;
   text-shadow: 0 1px 8px rgba(10, 12, 16, 0.55);
   user-select: none;
+}
+
+.site-footer .site-version.arco-btn {
+  height: auto;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 16px;
+}
+
+.site-footer .site-version.arco-btn:hover,
+.site-footer .site-version.arco-btn:focus-visible {
+  background: transparent;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.site-footer .site-version.arco-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (min-width: 1024px) {

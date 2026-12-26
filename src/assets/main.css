@@ -106,7 +106,214 @@ body[arco-theme='dark'] {
   --border-radius-large: 12px;
 }
 
-/* Shared Arco Modal skin: the only place that gets a drop shadow. */
+/* ---------- Release notice (Arco Notification) ---------- */
+
+.arco-notification-list-bottom-right {
+  right: 24px;
+  bottom: 24px;
+}
+
+.carrel-release-notice.arco-notification {
+  width: min(384px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
+}
+
+.carrel-release-notice .arco-notification-right {
+  min-width: 0;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-width: thin;
+}
+
+.carrel-release-notice .arco-notification-right::-webkit-scrollbar {
+  width: 8px;
+}
+
+.carrel-release-notice .arco-notification-right::-webkit-scrollbar-track,
+.carrel-release-notice .arco-notification-right::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.carrel-release-notice .arco-notification-right::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  background-clip: padding-box;
+}
+
+.carrel-release-notice .arco-notification-right::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+  background-clip: padding-box;
+}
+
+.carrel-release-notice .arco-notification-title {
+  padding-right: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.carrel-release-notice .arco-notification-title + .arco-notification-content {
+  margin-top: 0;
+}
+
+.carrel-release-notice .arco-notification-close-btn {
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.carrel-release-notice .arco-notification-close-btn:hover {
+  color: var(--text-1);
+}
+
+.carrel-release-notice .arco-notification-close-btn .arco-icon-hover::before {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+}
+
+.carrel-release-notice .arco-notification-close-btn:hover .arco-icon-hover::before {
+  background-color: var(--surface-3);
+}
+
+.release-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.release-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-right: 40px;
+}
+
+.release-version {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(94, 106, 210, 0.18);
+  color: var(--accent-hover);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+  line-height: 16px;
+}
+
+.release-date {
+  flex: none;
+  color: var(--text-4);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 16px;
+}
+
+.release-title {
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  line-height: 28px;
+}
+
+.release-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-1);
+}
+
+.release-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.release-group-label {
+  margin: 0;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  line-height: 16px;
+}
+
+.release-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--line-2);
+  list-style: none;
+}
+
+.release-item {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 20px;
+}
+
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .arco-notification-list-bottom-right {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+  }
+
+  .carrel-release-notice.arco-notification {
+    width: 100%;
+  }
+}
+
+/* 矮视口（手机横屏）收紧间距，内容过高时在弹窗内滚动。 */
+@media (max-height: 480px) {
+  .carrel-release-notice.arco-notification {
+    padding: 16px;
+  }
+
+  .carrel-release-notice .arco-notification-close-btn {
+    top: 8px;
+    right: 8px;
+  }
+
+  .carrel-release-notice .arco-notification-right {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+
+  .release-notes {
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+
+/* Shared Arco Modal skin: floating layers are the only place that gets a drop shadow. */
 .carrel-modal.arco-modal {
   overflow: hidden;
   border: 1px solid var(--line-2);

@@ -1043,9 +1043,10 @@ onBeforeUnmount(() => {
     border-radius: 50%;
   }
 
-  .room-exit.arco-btn .arco-btn-icon,
-  .room-immersive.arco-btn .arco-btn-icon,
-  .room-landscape.arco-btn .arco-btn-icon {
+  /* 手机端隐藏文字后，Arco 图标自带的右侧间距会让图标在圆形按钮里偏左，需要清零。 */
+  .room-exit.arco-btn :deep(.arco-btn-icon),
+  .room-immersive.arco-btn :deep(.arco-btn-icon),
+  .room-landscape.arco-btn :deep(.arco-btn-icon) {
     margin: 0;
   }
 
